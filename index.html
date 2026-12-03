@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tienda de ejemplo · Tiendas Celsito</title>
+  <title>La Tiendita de Ejemplo · Tiendas Celsito</title>
   <meta name="robots" content="noindex">
   <!-- Esta página imita la web que haría un alumno: su propio diseño + la línea de tienda.js -->
   <style>
@@ -12,44 +12,102 @@
     header h1 { margin: 0; font-size: 2.2rem; letter-spacing: 1px; }
     header p { margin: 6px 0 0; opacity: .85; }
     .aviso-ejemplo { background: #FFE7C2; text-align: center; padding: 10px; font-family: Arial, sans-serif; font-size: .9rem; }
-    main { max-width: 900px; margin: 30px auto; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
-    .producto { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 4px 14px rgba(122, 78, 45, .12); text-align: center; }
+    main { max-width: 1000px; margin: 30px auto; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+    .producto { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 4px 14px rgba(122, 78, 45, .12); text-align: center; display: flex; flex-direction: column; }
     .foto { font-size: 72px; background: #F6EBDD; border-radius: 10px; padding: 18px 0; }
-    .producto h2 { font-size: 1.3rem; margin: 14px 0 6px; }
+    .producto h2 { font-size: 1.3rem; margin: 14px 0 4px; }
+    .descripcion { color: #8A7A6A; font-size: .95rem; margin: 0 0 8px; flex: 1; }
     .precio { font-size: 1.5rem; color: #7A4E2D; font-weight: bold; }
     .stock { display: block; margin: 6px 0 4px; color: #8A7A6A; font-size: .95rem; }
     .devolucion { display: block; color: #B23A2A; font-size: .85rem; min-height: 1em; }
+    .talla { margin: 8px auto 0; font: inherit; padding: 6px 12px; border: 1px solid #D9C4AE; border-radius: 20px; background: #FFF9F0; color: #3A2E22; }
     .producto button { margin-top: 10px; background: #7A4E2D; color: #fff; border: 0; border-radius: 30px; padding: 10px 22px; font-size: 1rem; cursor: pointer; }
     .celsito-agotado .foto { filter: grayscale(1); }
+    .regalo-info { max-width: 1000px; margin: 0 auto 30px; padding: 16px; text-align: center; color: #7A4E2D; }
     footer { text-align: center; color: #8A7A6A; padding: 30px 16px; font-size: .9rem; }
   </style>
 </head>
 <body>
   <header>
     <h1>La Tiendita de Ejemplo</h1>
-    <p>Así quedará la web de cada equipo con <strong>tienda.js</strong></p>
+    <p>Regalos y detalles para el profe · Así quedará la web de cada equipo con <strong>tienda.js</strong></p>
   </header>
   <div class="aviso-ejemplo">Tienda de PRUEBA para comprobar que todo funciona · Se paga con tarjetas del Banco Celsito</div>
 
   <main>
-    <div class="producto" data-producto="P001">
+    <!-- Producto con tallas: cada talla es un producto en el almacén (CAM-S, CAM-M, CAM-L) -->
+    <div class="producto" data-producto="CAM-S">
       <div class="foto">👕</div>
-      <h2 data-nombre></h2>
+      <h2 data-nombre>Camiseta Celso</h2>
+      <p class="descripcion">Camiseta de algodón con el logo del instituto.</p>
+      <span class="precio" data-precio>…</span>
+      <select class="talla" data-talla aria-label="Talla">
+        <option value="CAM-S">Talla S</option>
+        <option value="CAM-M">Talla M</option>
+        <option value="CAM-L">Talla L</option>
+      </select>
+      <span class="stock" data-stock></span>
+      <span class="devolucion" data-devolucion></span>
+      <button data-anadir>Añadir al carrito</button>
+    </div>
+
+    <div class="producto" data-producto="SUD-M">
+      <div class="foto">🧥</div>
+      <h2 data-nombre>Sudadera</h2>
+      <p class="descripcion">Calentita para las mañanas de invierno en Arnedo.</p>
+      <span class="precio" data-precio>…</span>
+      <select class="talla" data-talla aria-label="Talla">
+        <option value="SUD-M">Talla M</option>
+        <option value="SUD-L">Talla L</option>
+        <option value="SUD-XL">Talla XL</option>
+      </select>
+      <span class="stock" data-stock></span>
+      <span class="devolucion" data-devolucion></span>
+      <button data-anadir>Añadir al carrito</button>
+    </div>
+
+    <div class="producto" data-producto="TAZA">
+      <div class="foto">☕</div>
+      <h2 data-nombre>Taza Tiendas Celsito</h2>
+      <p class="descripcion">Para el café de la sala de profesores.</p>
       <span class="precio" data-precio>…</span>
       <span class="stock" data-stock></span>
       <span class="devolucion" data-devolucion></span>
       <button data-anadir>Añadir al carrito</button>
     </div>
 
-    <div class="producto" data-producto="P002">
-      <div class="foto">📘</div>
-      <h2 data-nombre></h2>
+    <div class="producto" data-producto="LIBRO">
+      <div class="foto">📕</div>
+      <h2 data-nombre>Libro de recetas</h2>
+      <p class="descripcion">Recetas riojanas de toda la vida (IVA superreducido).</p>
+      <span class="precio" data-precio>…</span>
+      <span class="stock" data-stock></span>
+      <span class="devolucion" data-devolucion></span>
+      <button data-anadir>Añadir al carrito</button>
+    </div>
+
+    <div class="producto" data-producto="GALL">
+      <div class="foto">🍪</div>
+      <h2 data-nombre>Galletas caseras</h2>
+      <p class="descripcion">Bolsa de galletas hechas en casa. Producto perecedero.</p>
+      <span class="precio" data-precio>…</span>
+      <span class="stock" data-stock></span>
+      <span class="devolucion" data-devolucion></span>
+      <button data-anadir>Añadir al carrito</button>
+    </div>
+
+    <div class="producto" data-producto="LLAV">
+      <div class="foto">🔑</div>
+      <h2 data-nombre>Llavero personalizado</h2>
+      <p class="descripcion">Con tu inicial. Al ser personalizado, no admite devolución.</p>
       <span class="precio" data-precio>…</span>
       <span class="stock" data-stock></span>
       <span class="devolucion" data-devolucion></span>
       <button data-anadir>Añadir al carrito</button>
     </div>
   </main>
+
+  <p class="regalo-info">🎁 ¿Es para un compañero? En el carrito puedes marcar <strong>«Envolver para regalo»</strong> y dejarle un mensaje.</p>
 
   <footer>Tienda de ejemplo · Proyecto Tiendas Celsito · COEL</footer>
 
