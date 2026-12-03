@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda de ejemplo · Tiendas Celsito</title>
+  <meta name="robots" content="noindex">
+  <!-- Esta página imita la web que haría un alumno: su propio diseño + la línea de tienda.js -->
+  <style>
+    body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #FFF9F0; color: #3A2E22; }
+    header { background: #7A4E2D; color: #FFF9F0; padding: 28px 20px; text-align: center; }
+    header h1 { margin: 0; font-size: 2.2rem; letter-spacing: 1px; }
+    header p { margin: 6px 0 0; opacity: .85; }
+    .aviso-ejemplo { background: #FFE7C2; text-align: center; padding: 10px; font-family: Arial, sans-serif; font-size: .9rem; }
+    main { max-width: 900px; margin: 30px auto; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+    .producto { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 4px 14px rgba(122, 78, 45, .12); text-align: center; }
+    .foto { font-size: 72px; background: #F6EBDD; border-radius: 10px; padding: 18px 0; }
+    .producto h2 { font-size: 1.3rem; margin: 14px 0 6px; }
+    .precio { font-size: 1.5rem; color: #7A4E2D; font-weight: bold; }
+    .stock { display: block; margin: 6px 0 4px; color: #8A7A6A; font-size: .95rem; }
+    .devolucion { display: block; color: #B23A2A; font-size: .85rem; min-height: 1em; }
+    .producto button { margin-top: 10px; background: #7A4E2D; color: #fff; border: 0; border-radius: 30px; padding: 10px 22px; font-size: 1rem; cursor: pointer; }
+    .celsito-agotado .foto { filter: grayscale(1); }
+    footer { text-align: center; color: #8A7A6A; padding: 30px 16px; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>La Tiendita de Ejemplo</h1>
+    <p>Así quedará la web de cada equipo con <strong>tienda.js</strong></p>
+  </header>
+  <div class="aviso-ejemplo">Tienda de PRUEBA para comprobar que todo funciona · Se paga con tarjetas del Banco Celsito</div>
+
+  <main>
+    <div class="producto" data-producto="P001">
+      <div class="foto">👕</div>
+      <h2 data-nombre></h2>
+      <span class="precio" data-precio>…</span>
+      <span class="stock" data-stock></span>
+      <span class="devolucion" data-devolucion></span>
+      <button data-anadir>Añadir al carrito</button>
+    </div>
+
+    <div class="producto" data-producto="P002">
+      <div class="foto">📘</div>
+      <h2 data-nombre></h2>
+      <span class="precio" data-precio>…</span>
+      <span class="stock" data-stock></span>
+      <span class="devolucion" data-devolucion></span>
+      <button data-anadir>Añadir al carrito</button>
+    </div>
+  </main>
+
+  <footer>Tienda de ejemplo · Proyecto Tiendas Celsito · COEL</footer>
+
+  <!-- LA LÍNEA MÁGICA: conecta esta web con el Banco Celsito -->
+  <script src="https://tiendascelsito.es/tienda.js" data-tienda="prueba" defer></script>
+</body>
+</html>
