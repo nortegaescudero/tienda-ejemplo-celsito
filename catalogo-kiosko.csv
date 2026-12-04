@@ -1,0 +1,49 @@
+codigo;nombre;precio;iva;stock;devolucion
+PEL-OSO;Oso de peluche gigante;24,99;21;4;si
+PEL-UNI;Unicornio arcoíris de peluche;14,99;21;6;si
+PEL-DINO;Dinosaurio T-Rex de peluche;12,99;21;6;si
+PEL-PERE;Perezoso abrazador de peluche;16,99;21;5;si
+PEL-PULPO;Pulpo reversible de humor;6,99;21;12;si
+PEL-PING;Pingüino con bufanda de peluche;9,99;21;8;si
+AGU-MINI;Pistola de agua mini;2,99;21;20;si
+AGU-MAX;Lanzador de agua XL;14,99;21;6;si
+AGU-GLOBOS;Globos de agua (100 uds.);3,99;21;15;si
+EXT-POMPAS;Pistola de pompas de jabón;5,99;21;10;si
+EXT-PELOTA;Pelota saltarina luminosa;2,50;21;25;si
+JUG-SLIME;Slime galáctico;3,49;21;15;si
+JUG-CUBO;Cubo de velocidad 3x3;6,99;21;10;si
+JUG-COCHE;Coche teledirigido todoterreno;24,99;21;4;si
+JUG-PEONZA;Peonza de batalla;7,99;21;10;si
+JUG-YOYO;Yoyó luminoso;3,99;21;15;si
+JUG-BLOQUES;Bloques de construcción (300 piezas);19,99;21;5;si
+JUG-POPIT;Pop-it antiestrés;2,99;21;20;si
+CAM-HERO-S;Camiseta Superhéroe · S;12,99;21;4;si
+CAM-HERO-M;Camiseta Superhéroe · M;12,99;21;5;si
+CAM-HERO-L;Camiseta Superhéroe · L;12,99;21;4;si
+CAM-RAYO-S;Camiseta Criatura Eléctrica · S;12,99;21;4;si
+CAM-RAYO-M;Camiseta Criatura Eléctrica · M;12,99;21;5;si
+CAM-RAYO-L;Camiseta Criatura Eléctrica · L;12,99;21;4;si
+CAM-GAME-S;Camiseta Game Over · S;11,99;21;4;si
+CAM-GAME-M;Camiseta Game Over · M;11,99;21;5;si
+CAM-GAME-L;Camiseta Game Over · L;11,99;21;4;si
+CAM-DRAGO-S;Camiseta Dragón de Fuego · S;12,99;21;4;si
+CAM-DRAGO-M;Camiseta Dragón de Fuego · M;12,99;21;5;si
+CAM-DRAGO-L;Camiseta Dragón de Fuego · L;12,99;21;4;si
+NAV-JERSEY;Jersey navideño de reno;19,99;21;6;si
+NAV-GORRO;Gorro de Papá Noel;3,99;21;20;si
+NAV-RENO;Diadema de reno;2,99;21;20;si
+NAV-CALCET;Calcetines navideños divertidos;4,99;21;15;si
+NAV-BOLA;Bola de nieve con dinosaurio;8,99;21;8;si
+NAV-ADVIENTO;Calendario de adviento de chocolate;6,99;10;10;no
+CHO-LECHE;Tableta de chocolate con leche;1,50;10;30;no
+CHO-BARRITA;Barrita de chocolate y caramelo;1,20;10;40;no
+CHO-HUEVO;Huevo sorpresa de chocolate;1,99;10;25;no
+CHO-MONEDAS;Monedas de chocolate (bolsa);2,49;10;20;no
+CHO-BOMBON;Caja de bombones surtidos;5,99;10;10;no
+CHU-OSITOS;Ositos de gominola (bolsa);1,20;10;30;no
+CHU-ACIDAS;Tiras ácidas de colores;1,00;10;30;no
+CHU-PIRU;Piruleta gigante en espiral;1,50;10;25;no
+CHU-NUBES;Nubes de colores (bolsa);1,30;10;25;no
+CHU-REGALIZ;Regaliz rojo (bolsa);0,90;10;30;no
+CHU-CHICLE;Chicles de fresa;0,80;10;40;no
+CHU-MIX;Bolsa mix de chuches;2,99;10;20;no

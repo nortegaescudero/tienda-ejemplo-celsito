@@ -3,256 +3,740 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>la tiendita · regalos y detalles para el profe</title>
-  
+  <title>El Kiosko de Nico Games · Juguetes, peluches y chuches</title>
+  <meta name="description" content="Peluches, pistolas de agua, juguetes, camisetas, cosas de Navidad, chocolatinas y chuches. Te lo llevamos al aula.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
   <style>
-    :root { --negro: #111111; --gris: #6b6b6b; --crema: #f3f1ec; --amarillo: #ffd23f; --rosa: #ff7aa2; --linea: #e6e3dc; }
+    :root {
+      --rojo: #e5202e; --rojo-osc: #c3121f; --amarillo: #ffc928; --marino: #101a3c; --marino-2: #1b2856;
+      --texto: #1a1d29; --gris: #6b7085; --linea: #e7e8ef; --fondo: #f5f6fa;
+    }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: "Inter", system-ui, sans-serif; color: var(--negro); background: #fff; }
-    a { color: inherit; }
+    body { margin: 0; font-family: "Nunito Sans", system-ui, sans-serif; color: var(--texto); background: #fff; }
+    a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
-    .envoltorio { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    button { font: inherit; cursor: pointer; }
+    .ancho { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 
-    /* Barra superior */
-    .aviso { background: var(--negro); color: #fff; font-size: 13px; text-align: center; padding: 9px 12px; letter-spacing: .2px; }
-    .aviso b { color: var(--amarillo); font-weight: 600; }
+    .franja-top { background: var(--marino); color: #dfe3f5; font-size: 13px; }
+    .franja-top .ancho { display: flex; justify-content: center; gap: 34px; padding-top: 8px; padding-bottom: 8px; flex-wrap: wrap; }
+    .franja-top b { color: var(--amarillo); }
 
-    /* Cabecera */
-    header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--linea); }
-    .cabecera { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 76px; }
-    .cabecera nav { display: flex; gap: 22px; font-size: 14px; }
-    .cabecera nav a { text-decoration: none; }
-    .cabecera nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
-    .marca { font-family: "Anton", sans-serif; font-size: 30px; letter-spacing: .5px; text-decoration: none; display: flex; align-items: center; gap: 8px; text-transform: lowercase; }
-    .marca span { width: 14px; height: 14px; border-radius: 50%; background: var(--amarillo); display: inline-block; box-shadow: 0 0 0 3px var(--negro); }
-    .derecha { justify-self: end; }
-    .pildora { display: inline-block; background: var(--negro); color: #fff; text-decoration: none; border-radius: 999px; padding: 12px 22px; font-size: 14px; font-weight: 500; border: 0; cursor: pointer; font-family: inherit; }
-    .pildora.blanca { background: #fff; color: var(--negro); }
-    .pildora:hover { opacity: .88; }
+    header { position: sticky; top: 0; z-index: 20; background: #fff; box-shadow: 0 1px 0 var(--linea); }
+    .cabecera { display: flex; align-items: center; gap: 28px; height: 78px; }
+    .logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .logo-icono { width: 46px; height: 46px; border-radius: 14px; background: var(--rojo); display: grid; place-items: center; transform: rotate(-6deg); box-shadow: 3px 3px 0 var(--amarillo); }
+    .logo-texto { font-family: "Baloo 2", sans-serif; line-height: .9; }
+    .logo-texto small { display: block; font-size: 14px; font-weight: 700; color: var(--gris); letter-spacing: .3px; }
+    .logo-texto strong { font-size: 26px; font-weight: 800; color: var(--marino); }
+    .logo-texto strong span { color: var(--rojo); }
+    .buscador { flex: 1; position: relative; max-width: 620px; }
+    .buscador input { width: 100%; height: 46px; border-radius: 999px; border: 1.5px solid var(--linea); background: var(--fondo); padding: 0 52px 0 22px; font: inherit; font-size: 15px; outline: none; transition: border .2s, background .2s; }
+    .buscador input:focus { border-color: var(--marino); background: #fff; }
+    .buscador svg { position: absolute; right: 18px; top: 13px; }
+    .boton-cuenta { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--marino); color: var(--marino); border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+    .boton-cuenta:hover { background: var(--marino); color: #fff; }
 
-    /* Portada */
-    .portada { position: relative; margin: 28px auto 0; border-radius: 32px; overflow: hidden; min-height: 520px; background: #e9e2d6 url("img/portada.jpg") right center / cover no-repeat; }
-    .portada::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,17,17,.55) 0%, rgba(17,17,17,.15) 55%, rgba(17,17,17,0) 100%); }
-    .portada-texto { position: relative; padding: 70px 56px; color: #fff; max-width: 620px; }
-    .portada h1 { font-family: "Anton", sans-serif; font-weight: 400; font-size: 84px; line-height: .95; margin: 0 0 18px; text-transform: uppercase; }
-    .portada p { font-size: 19px; line-height: 1.5; margin: 0 0 28px; max-width: 460px; }
-    .pegatina { position: absolute; display: grid; place-items: center; text-align: center; font-family: "Anton", sans-serif; text-transform: uppercase; color: var(--negro); background: var(--amarillo); border-radius: 50%; }
-    .portada .pegatina { right: 48px; bottom: 44px; width: 132px; height: 132px; font-size: 22px; line-height: 1; transform: rotate(-12deg); box-shadow: 0 6px 0 rgba(0,0,0,.18); }
+    .menu { background: #111522; }
+    .menu .ancho { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .menu a { color: #fff; font-size: 14px; font-weight: 600; padding: 11px 14px; white-space: nowrap; border-bottom: 3px solid transparent; }
+    .menu a:hover { border-bottom-color: var(--amarillo); }
+    .menu a.oferta { color: var(--amarillo); }
 
-    /* Frase grande */
-    .frase { padding: 90px 0 30px; }
-    .frase p { font-size: 50px; line-height: 1.15; font-weight: 500; letter-spacing: -1px; margin: 0; max-width: 1000px; }
-    .frase b { font-weight: 800; }
-    .subrayado { background: linear-gradient(transparent 62%, var(--amarillo) 62%); }
+    .portada { margin-top: 22px; border-radius: 26px; overflow: hidden; position: relative; min-height: 440px; background: var(--marino) url("img/portada.jpg") right center / cover no-repeat; display: flex; align-items: center; }
+    .portada::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,26,60,.96) 0%, rgba(16,26,60,.75) 38%, rgba(16,26,60,0) 68%); }
+    .portada-texto { position: relative; padding: 48px 56px; max-width: 560px; color: #fff; }
+    .antetitulo { display: inline-block; background: var(--amarillo); color: var(--marino); font-weight: 800; font-size: 13px; padding: 5px 12px; border-radius: 999px; letter-spacing: .4px; text-transform: uppercase; }
+    .portada h1 { font-family: "Baloo 2", sans-serif; font-size: 58px; line-height: 1; margin: 16px 0 14px; font-weight: 800; }
+    .portada p { font-size: 18px; line-height: 1.5; color: #d9def0; margin: 0 0 26px; }
+    .botones { display: flex; gap: 12px; flex-wrap: wrap; }
+    .boton { display: inline-block; background: var(--rojo); color: #fff; font-weight: 800; padding: 14px 26px; border-radius: 999px; border: 0; }
+    .boton:hover { background: var(--rojo-osc); }
+    .boton.claro { background: rgba(255,255,255,.12); border: 1.5px solid rgba(255,255,255,.5); }
+    .boton.claro:hover { background: rgba(255,255,255,.22); }
+    .sellos { display: flex; gap: 18px; margin-top: 26px; font-size: 13px; color: #c5cbe3; flex-wrap: wrap; }
+    .sellos span::before { content: "✓ "; color: var(--amarillo); font-weight: 800; }
 
-    /* Categorías */
-    .categorias { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 34px; padding: 30px 0 70px; }
-    .categorias a { font-family: "Anton", sans-serif; font-size: 46px; text-transform: uppercase; text-decoration: none; line-height: 1.15; }
-    .categorias a:hover { color: transparent; -webkit-text-stroke: 1.5px var(--negro); }
+    .seccion { padding-top: 56px; scroll-margin-top: 110px; }
+    .titulo { font-family: "Baloo 2", sans-serif; font-size: 32px; font-weight: 800; color: var(--marino); margin: 0 0 6px; }
+    .titulo span { color: var(--rojo); }
+    .subtitulo { color: var(--gris); margin: 0 0 22px; }
 
-    /* Productos */
-    .seccion-titulo { display: flex; justify-content: space-between; align-items: end; margin-bottom: 26px; }
-    .seccion-titulo h2 { font-family: "Anton", sans-serif; font-weight: 400; font-size: 44px; text-transform: uppercase; margin: 0; }
-    .seccion-titulo span { color: var(--gris); font-size: 15px; }
-    .rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 26px; }
-    .producto { display: flex; flex-direction: column; }
-    .foto { position: relative; background: var(--crema); border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1; }
-    .foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-    .producto:hover .foto img { transform: scale(1.04); }
-    .etiqueta { position: absolute; top: 16px; left: 16px; background: #fff; border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 600; letter-spacing: .3px; text-transform: uppercase; }
-    .etiqueta.amarilla { background: var(--amarillo); }
-    .etiqueta.rosa { background: var(--rosa); color: #fff; }
-    .producto h3 { font-size: 18px; font-weight: 600; margin: 16px 0 4px; }
-    .producto .desc { color: var(--gris); font-size: 14px; line-height: 1.45; margin: 0 0 12px; min-height: 40px; }
-    .fila-precio { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .precio { font-size: 22px; font-weight: 700; }
-    .stock { font-size: 13px; color: var(--gris); }
-    .sin-dev { font-size: 12px; color: #b0412e; min-height: 16px; display: block; margin: -6px 0 8px; }
-    .acciones { display: flex; gap: 10px; align-items: center; margin-top: auto; }
-    .talla { appearance: none; font: inherit; font-size: 14px; border: 1.5px solid var(--negro); border-radius: 999px; padding: 11px 34px 11px 16px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; cursor: pointer; }
-    .producto button[data-anadir] { flex: 1; background: var(--negro); color: #fff; border: 0; border-radius: 999px; padding: 13px 18px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .2s; }
-    .producto button[data-anadir]:hover:not(:disabled) { background: #333; }
-    .celsito-agotado .foto img { filter: grayscale(1); opacity: .6; }
+    .cajas { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; }
+    .caja-cat { background: var(--fondo); border-radius: 18px; padding: 12px 10px 14px; text-align: center; font-weight: 700; font-size: 14px; transition: transform .2s, box-shadow .2s; }
+    .caja-cat img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
+    .caja-cat:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(16,26,60,.12); }
 
-    /* Franja de regalo */
-    .franja { margin: 90px 0 0; background: repeating-linear-gradient(-45deg, var(--amarillo) 0 26px, #fff3c4 26px 52px); }
-    .franja .envoltorio { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: center; padding-top: 70px; padding-bottom: 70px; }
-    .franja h2 { font-family: "Anton", sans-serif; font-weight: 400; font-size: 64px; line-height: .98; text-transform: uppercase; margin: 0 0 16px; }
-    .franja p { font-size: 18px; line-height: 1.55; margin: 0; max-width: 520px; }
-    .tarjetita { background: #fff; border-radius: 22px; padding: 28px 30px; box-shadow: 10px 10px 0 var(--negro); transform: rotate(2deg); font-size: 17px; line-height: 1.5; }
-    .tarjetita small { display: block; color: var(--gris); text-transform: uppercase; letter-spacing: 1px; font-size: 12px; margin-bottom: 8px; }
-    .tarjetita em { font-family: Georgia, serif; font-size: 26px; display: block; margin: 6px 0 12px; }
-    .estrella { position: absolute; width: 70px; height: 70px; }
+    .pestanas { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 24px; }
+    .pestana { border: 1.5px solid var(--linea); background: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 14px; color: var(--texto); }
+    .pestana:hover { border-color: var(--marino); }
+    .pestana.activa { background: var(--marino); border-color: var(--marino); color: #fff; }
+    .contador { color: var(--gris); font-size: 14px; margin: -10px 0 18px; }
 
-    /* Cómo funciona */
-    .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding: 90px 0; }
-    .paso { border-top: 2px solid var(--negro); padding-top: 18px; }
-    .paso b { font-family: "Anton", sans-serif; font-weight: 400; font-size: 40px; display: block; }
-    .paso p { color: var(--gris); line-height: 1.5; margin: 6px 0 0; }
+    .rejilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .producto { border: 1px solid var(--linea); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; background: #fff; transition: box-shadow .2s, transform .2s; }
+    .producto:hover { box-shadow: 0 14px 30px rgba(16,26,60,.12); transform: translateY(-2px); }
+    .producto[hidden] { display: none; }
+    .foto { position: relative; background: #efeff1; }
+    .foto img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+    .etiqueta { position: absolute; top: 12px; left: 12px; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 6px; letter-spacing: .2px; }
+    .e-top { background: var(--amarillo); color: var(--marino); }
+    .e-nuevo { background: #12a150; color: #fff; }
+    .e-navidad { background: var(--rojo); color: #fff; }
+    .info { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+    .cat { font-size: 12px; color: var(--gris); text-transform: uppercase; letter-spacing: .6px; font-weight: 700; }
+    .info h3 { font-size: 16px; margin: 4px 0 2px; line-height: 1.3; }
+    .detalle { font-size: 13.5px; color: var(--gris); margin: 0 0 12px; }
+    .precio-fila { display: flex; align-items: baseline; justify-content: space-between; margin-top: auto; }
+    .precio { font-size: 24px; font-weight: 800; color: var(--marino); }
+    .stock { font-size: 12.5px; color: #12a150; font-weight: 700; }
+    .celsito-agotado .stock { color: var(--rojo); }
+    .celsito-agotado .foto img { opacity: .45; filter: grayscale(.8); }
+    .sin-dev { font-size: 12px; color: var(--gris); min-height: 16px; display: block; }
+    .acciones { display: flex; gap: 8px; margin-top: 8px; }
+    .talla { appearance: none; border: 1.5px solid var(--linea); border-radius: 12px; padding: 0 30px 0 12px; font: inherit; font-weight: 700; font-size: 14px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23101a3c' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center; }
+    .boton-anadir { flex: 1; background: var(--rojo); color: #fff; border: 0; border-radius: 12px; padding: 12px; font-weight: 800; font-size: 15px; }
+    .boton-anadir:hover:not(:disabled) { background: var(--rojo-osc); }
+    .sin-resultados { text-align: center; padding: 50px 0; color: var(--gris); display: none; }
 
-    footer { background: var(--negro); color: #cfcfcf; padding: 50px 0 34px; font-size: 14px; }
-    footer .envoltorio { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; align-items: end; }
-    footer .marca { color: #fff; font-size: 36px; }
-    footer .marca span { box-shadow: 0 0 0 3px #fff; }
-    footer a { color: #fff; }
+    .banda-regalo { margin-top: 64px; background: var(--rojo); color: #fff; border-radius: 26px; display: grid; grid-template-columns: 1.4fr 1fr; overflow: hidden; }
+    .banda-regalo div:first-child { padding: 44px 48px; }
+    .banda-regalo h2 { font-family: "Baloo 2", sans-serif; font-size: 40px; line-height: 1.05; margin: 0 0 12px; }
+    .banda-regalo p { margin: 0 0 22px; font-size: 17px; line-height: 1.5; color: #ffe3e5; }
+    .banda-regalo .boton { background: #fff; color: var(--rojo); }
+    .banda-foto { background: url("img/nav-bola.jpg") center / cover; min-height: 260px; }
 
-    @media (max-width: 900px) {
-      .cabecera nav { display: none; } .cabecera { grid-template-columns: auto 1fr; } .marca { justify-self: start; }
-      .portada h1 { font-size: 54px; } .portada-texto { padding: 44px 28px; } .portada .pegatina { width: 96px; height: 96px; font-size: 16px; right: 20px; bottom: 20px; }
-      .frase p { font-size: 32px; } .categorias a { font-size: 32px; }
-      .rejilla { grid-template-columns: repeat(2, 1fr); } .franja .envoltorio, .pasos { grid-template-columns: 1fr; }
-      .franja h2 { font-size: 44px; }
+    .ventajas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 56px 0; }
+    .ventaja { display: flex; gap: 14px; align-items: flex-start; }
+    .ventaja i { font-style: normal; font-size: 26px; width: 52px; height: 52px; border-radius: 16px; background: var(--fondo); display: grid; place-items: center; flex-shrink: 0; }
+    .ventaja b { display: block; margin-bottom: 2px; }
+    .ventaja span { color: var(--gris); font-size: 14px; }
+
+    footer { background: var(--marino); color: #c7cde6; font-size: 14px; }
+    footer .ancho { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; padding-top: 48px; padding-bottom: 40px; }
+    footer h4 { color: #fff; margin: 0 0 12px; font-size: 15px; }
+    footer p, footer li { margin: 0 0 8px; line-height: 1.5; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer a:hover { color: #fff; text-decoration: underline; }
+    footer .logo-texto strong { color: #fff; }
+    .pie-final { border-top: 1px solid var(--marino-2); text-align: center; padding: 16px; font-size: 13px; color: #8f97bb; }
+
+    @media (max-width: 1100px) { .rejilla { grid-template-columns: repeat(3, 1fr); } .cajas { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 820px) {
+      .cabecera { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 12px; gap: 12px; }
+      .buscador { order: 3; flex-basis: 100%; max-width: none; }
+      .portada h1 { font-size: 40px; } .portada-texto { padding: 36px 28px; }
+      .portada::before { background: linear-gradient(90deg, rgba(16,26,60,.95), rgba(16,26,60,.7)); }
+      .rejilla { grid-template-columns: repeat(2, 1fr); gap: 12px; } .cajas { grid-template-columns: repeat(3, 1fr); }
+      .banda-regalo { grid-template-columns: 1fr; } .ventajas, footer .ancho { grid-template-columns: 1fr 1fr; }
     }
-    @media (max-width: 560px) { .rejilla { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
 
-  <div class="aviso">Entrega en tu aula o departamento por <b>0,05 Cs</b> · ¿Es un regalo? Lo envolvemos 🎁 · <b>Tienda de prueba</b> del proyecto Tiendas Celsito</div>
+  <div class="franja-top"><div class="ancho">
+    <span>🚚 Te lo llevamos al aula por <b>0,05 Cs</b></span>
+    <span>🎁 Envolvemos tus regalos</span>
+    <span>↩️ Devoluciones en <b>14 días</b></span>
+  </div></div>
 
   <header>
-    <div class="envoltorio cabecera">
-      <nav>
-        <a href="#productos">Novedades</a>
-        <a href="#productos">Ropa</a>
-        <a href="#productos">Hogar</a>
-        <a href="#regalo">Regalos</a>
-      </nav>
-      <a class="marca" href="#">la tiendita<span></span></a>
-      <div class="derecha"><a class="pildora" href="https://tiendascelsito.es/mispedidos/" target="_blank" rel="noopener">Mis pedidos</a></div>
+    <div class="ancho cabecera">
+      <a class="logo" href="#" aria-label="El Kiosko de Nico Games">
+        <span class="logo-icono"><svg width="26" height="26" viewBox="0 0 24 24" fill="#ffc928"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg></span>
+        <span class="logo-texto"><small>EL KIOSKO DE</small><strong>Nico <span>Games</span></strong></span>
+      </a>
+      <label class="buscador">
+        <input id="buscar" type="search" placeholder="Busca peluches, chuches, camisetas…" autocomplete="off">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101a3c" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </label>
+      <a class="boton-cuenta" href="https://tiendascelsito.es/mispedidos/" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Mis pedidos</a>
     </div>
+    <nav class="menu"><div class="ancho">
+      <a href="#catalogo" class="oferta" data-ir="navidad">★ Especial Navidad</a><a href="#catalogo" data-ir="peluches">Peluches</a><a href="#catalogo" data-ir="agua">Agua y exterior</a><a href="#catalogo" data-ir="juguetes">Juguetes</a><a href="#catalogo" data-ir="camisetas">Camisetas</a><a href="#catalogo" data-ir="navidad">Navidad</a><a href="#catalogo" data-ir="chocolate">Chocolate</a><a href="#catalogo" data-ir="chuches">Chuches</a>
+    </div></nav>
   </header>
 
-  <main>
-    <div class="envoltorio">
-      <section class="portada">
-        <div class="portada-texto">
-          <h1>Detalles para el profe</h1>
-          <p>Ropa, tazas, libros y dulces hechos con cariño por los alumnos de Comercio. Elige, paga con tu tarjeta Celsito y te lo llevamos al aula.</p>
-          <a class="pildora blanca" href="#productos">Ver productos</a>
+  <main class="ancho">
+    <section class="portada">
+      <div class="portada-texto">
+        <span class="antetitulo">Navidad 2026</span>
+        <h1>Regalos que hacen gritar «¡GRACIAS!»</h1>
+        <p>Peluches gigantes, coches teledirigidos, pistolas de agua y un montón de chuches. Elige, paga con tu tarjeta y te lo llevamos al aula.</p>
+        <div class="botones">
+          <a class="boton" href="#catalogo" data-ir="navidad">Ver especial Navidad</a>
+          <a class="boton claro" href="#catalogo" data-ir="todo">Todo el catálogo</a>
         </div>
-        <div class="pegatina">nuevo<br>curso</div>
-      </section>
-
-      <section class="frase">
-        <p>Cosas bonitas para la gente que <b>se lo merece</b> mucho. Y un poco de <span class="subrayado">comercio electrónico</span> de verdad.</p>
-      </section>
-
-      <nav class="categorias" aria-label="Categorías">
-        <a href="#productos">Ropa</a><a href="#productos">Hogar</a><a href="#productos">Libros</a><a href="#productos">Dulces</a><a href="#productos">Detalles</a>
-      </nav>
-
-      <section id="productos">
-        <div class="seccion-titulo"><h2>Lo más nuevo</h2><span>Precios y stock en tiempo real</span></div>
-        <div class="rejilla">
-
-          <article class="producto" data-producto="CAM-S">
-            <div class="foto"><img src="img/camiseta.jpg" alt="Camiseta blanca de algodón doblada"><span class="etiqueta amarilla">Nuevo</span></div>
-            <h3 data-nombre>Camiseta Celso</h3>
-            <p class="desc">Algodón suave, corte recto. La de siempre, pero nuestra.</p>
-            <div class="fila-precio"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
-            <span class="sin-dev" data-devolucion></span>
-            <div class="acciones">
-              <select class="talla" data-talla aria-label="Talla">
-                <option value="CAM-S">Talla S</option><option value="CAM-M">Talla M</option><option value="CAM-L">Talla L</option>
-              </select>
-              <button data-anadir>Añadir</button>
-            </div>
-          </article>
-
-          <article class="producto" data-producto="SUD-M">
-            <div class="foto"><img src="img/sudadera.jpg" alt="Sudadera azul marino doblada"><span class="etiqueta">Abriga</span></div>
-            <h3 data-nombre>Sudadera azul marino</h3>
-            <p class="desc">Para las mañanas frías de diciembre en el patio.</p>
-            <div class="fila-precio"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
-            <span class="sin-dev" data-devolucion></span>
-            <div class="acciones">
-              <select class="talla" data-talla aria-label="Talla">
-                <option value="SUD-M">Talla M</option><option value="SUD-L">Talla L</option><option value="SUD-XL">Talla XL</option>
-              </select>
-              <button data-anadir>Añadir</button>
-            </div>
-          </article>
-
-          <article class="producto" data-producto="TAZA">
-            <div class="foto"><img src="img/taza.jpg" alt="Taza blanca con interior amarillo"><span class="etiqueta amarilla">Favorito</span></div>
-            <h3 data-nombre>Taza mostaza</h3>
-            <p class="desc">Por fuera blanca, por dentro alegre. Como los lunes buenos.</p>
-            <div class="fila-precio"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
-            <span class="sin-dev" data-devolucion></span>
-            <div class="acciones"><button data-anadir>Añadir</button></div>
-          </article>
-
-          <article class="producto" data-producto="LIBRO">
-            <div class="foto"><img src="img/libro.jpg" alt="Libro de cocina verde con romero"><span class="etiqueta">IVA 4 %</span></div>
-            <h3 data-nombre>Libro de recetas riojanas</h3>
-            <p class="desc">Patatas a la riojana, pimientos y algo de postre.</p>
-            <div class="fila-precio"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
-            <span class="sin-dev" data-devolucion></span>
-            <div class="acciones"><button data-anadir>Añadir</button></div>
-          </article>
-
-          <article class="producto" data-producto="GALL">
-            <div class="foto"><img src="img/galletas.jpg" alt="Bolsita de galletas caseras con lazo"><span class="etiqueta rosa">Hecho en casa</span></div>
-            <h3 data-nombre>Galletas de mantequilla</h3>
-            <p class="desc">Recién horneadas. Se comen antes de llegar al aula.</p>
-            <div class="fila-precio"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
-            <span class="sin-dev" data-devolucion></span>
-            <div class="acciones"><button data-anadir>Añadir</button></div>
-          </article>
-
-          <article class="producto" data-producto="LLAV">
-            <div class="foto"><img src="img/llavero.jpg" alt="Llavero de madera con inicial grabada"><span class="etiqueta rosa">Personalizado</span></div>
-            <h3 data-nombre>Llavero con inicial</h3>
-            <p class="desc">Madera de arce grabada con la letra que tú quieras.</p>
-            <div class="fila-precio"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
-            <span class="sin-dev" data-devolucion></span>
-            <div class="acciones"><button data-anadir>Añadir</button></div>
-          </article>
-
-        </div>
-      </section>
-    </div>
-
-    <section class="franja" id="regalo">
-      <div class="envoltorio">
-        <div>
-          <h2>¿Es para un compañero?</h2>
-          <p>Marca <b>«Envolver para regalo»</b> en el carrito, dinos para quién es y dónde está, y le dejamos tu mensaje en una tarjetita. Si quieres, sin decir quién lo envía.</p>
-        </div>
-        <div class="tarjetita">
-          <small>Para: el profe de Música</small>
-          <em>«¡Gracias por todo!»</em>
-          Entregar en: aula de música
-        </div>
-        <svg class="estrella" style="right:24px;top:-34px" viewBox="0 0 100 100"><path d="M50 4 61 38 96 38 68 59 79 94 50 72 21 94 32 59 4 38 39 38Z" fill="#111"/></svg>
+        <div class="sellos"><span>Pago seguro</span><span>Entrega en el centro</span><span>Envoltorio de regalo</span></div>
       </div>
     </section>
 
-    <div class="envoltorio">
-      <section class="pasos">
-        <div class="paso"><b>1</b>Elige lo que te guste<p>El precio y las unidades que quedan se actualizan solos.</p></div>
-        <div class="paso"><b>2</b>Paga con tu tarjeta Celsito<p>Con tu número de tarjeta y PIN, en la web segura del Banco Celsito.</p></div>
-        <div class="paso"><b>3</b>Te lo llevamos<p>Al aula o departamento que nos digas. Apunta tu número de pedido.</p></div>
-      </section>
-    </div>
+    <section class="seccion">
+      <h2 class="titulo">Compra por <span>categorías</span></h2>
+      <p class="subtitulo">Del peluche más blandito a la chuche más ácida.</p>
+      <div class="cajas"><a class="caja-cat" href="#catalogo" data-ir="peluches"><img src="img/pel-oso.jpg" alt="" loading="lazy"><span>Peluches</span></a><a class="caja-cat" href="#catalogo" data-ir="agua"><img src="img/agu-max.jpg" alt="" loading="lazy"><span>Agua y exterior</span></a><a class="caja-cat" href="#catalogo" data-ir="juguetes"><img src="img/jug-coche.jpg" alt="" loading="lazy"><span>Juguetes</span></a><a class="caja-cat" href="#catalogo" data-ir="camisetas"><img src="img/cam-drago.jpg" alt="" loading="lazy"><span>Camisetas</span></a><a class="caja-cat" href="#catalogo" data-ir="navidad"><img src="img/nav-bola.jpg" alt="" loading="lazy"><span>Navidad</span></a><a class="caja-cat" href="#catalogo" data-ir="chocolate"><img src="img/cho-bombon.jpg" alt="" loading="lazy"><span>Chocolate</span></a><a class="caja-cat" href="#catalogo" data-ir="chuches"><img src="img/chu-mix.jpg" alt="" loading="lazy"><span>Chuches</span></a></div>
+    </section>
+
+    <section class="seccion" id="catalogo">
+      <h2 class="titulo">Nuestro <span>catálogo</span></h2>
+      <p class="subtitulo">Precios y existencias actualizados al momento.</p>
+      <div class="pestanas"><button class="pestana activa" data-filtro="todo">Todo</button><button class="pestana" data-filtro="peluches">Peluches</button><button class="pestana" data-filtro="agua">Agua y exterior</button><button class="pestana" data-filtro="juguetes">Juguetes</button><button class="pestana" data-filtro="camisetas">Camisetas</button><button class="pestana" data-filtro="navidad">Navidad</button><button class="pestana" data-filtro="chocolate">Chocolate</button><button class="pestana" data-filtro="chuches">Chuches</button></div>
+      <p class="contador" id="contador"></p>
+      <div class="rejilla" id="rejilla">
+      <article class="producto" data-producto="PEL-OSO" data-cat="peluches">
+        <div class="foto"><span class="etiqueta e-top">Top ventas</span><img src="img/pel-oso.jpg" alt="Oso de peluche gigante" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Peluches</span>
+          <h3>Oso de peluche gigante</h3>
+          <p class="detalle">60 cm · Lazo rojo · Súper suave</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="PEL-UNI" data-cat="peluches">
+        <div class="foto"><img src="img/pel-uni.jpg" alt="Unicornio arcoíris" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Peluches</span>
+          <h3>Unicornio arcoíris</h3>
+          <p class="detalle">Crin de colores y cuerno dorado</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="PEL-DINO" data-cat="peluches">
+        <div class="foto"><span class="etiqueta e-nuevo">Novedad</span><img src="img/pel-dino.jpg" alt="T-Rex de peluche" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Peluches</span>
+          <h3>T-Rex de peluche</h3>
+          <p class="detalle">35 cm · Para pequeños valientes</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="PEL-PERE" data-cat="peluches">
+        <div class="foto"><img src="img/pel-pere.jpg" alt="Perezoso abrazador" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Peluches</span>
+          <h3>Perezoso abrazador</h3>
+          <p class="detalle">Sus brazos se enganchan a todo</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="PEL-PULPO" data-cat="peluches">
+        <div class="foto"><span class="etiqueta e-top">Top ventas</span><img src="img/pel-pulpo.jpg" alt="Pulpo reversible" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Peluches</span>
+          <h3>Pulpo reversible</h3>
+          <p class="detalle">Contento o enfadado: dale la vuelta</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="PEL-PING" data-cat="peluches">
+        <div class="foto"><span class="etiqueta e-navidad">Navidad</span><img src="img/pel-ping.jpg" alt="Pingüino con bufanda" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Peluches</span>
+          <h3>Pingüino con bufanda</h3>
+          <p class="detalle">25 cm · Bufanda de punto</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="AGU-MINI" data-cat="agua">
+        <div class="foto"><img src="img/agu-mini.jpg" alt="Pistola de agua mini" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Agua y exterior</span>
+          <h3>Pistola de agua mini</h3>
+          <p class="detalle">Transparente · Cabe en el bolsillo</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="AGU-MAX" data-cat="agua">
+        <div class="foto"><span class="etiqueta e-top">Top ventas</span><img src="img/agu-max.jpg" alt="Lanzador de agua XL" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Agua y exterior</span>
+          <h3>Lanzador de agua XL</h3>
+          <p class="detalle">Depósito de 600 ml · Alcance 8 m</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="AGU-GLOBOS" data-cat="agua">
+        <div class="foto"><img src="img/agu-globos.jpg" alt="Globos de agua" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Agua y exterior</span>
+          <h3>Globos de agua</h3>
+          <p class="detalle">Bolsa de 100 unidades</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="EXT-POMPAS" data-cat="agua">
+        <div class="foto"><span class="etiqueta e-nuevo">Novedad</span><img src="img/ext-pompas.jpg" alt="Pistola de pompas" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Agua y exterior</span>
+          <h3>Pistola de pompas</h3>
+          <p class="detalle">Ráfagas de pompas sin parar</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="EXT-PELOTA" data-cat="agua">
+        <div class="foto"><img src="img/ext-pelota.jpg" alt="Pelota saltarina luminosa" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Agua y exterior</span>
+          <h3>Pelota saltarina luminosa</h3>
+          <p class="detalle">Se ilumina al botar</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="JUG-SLIME" data-cat="juguetes">
+        <div class="foto"><img src="img/jug-slime.jpg" alt="Slime galáctico" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Juguetes</span>
+          <h3>Slime galáctico</h3>
+          <p class="detalle">Con purpurina y estrellas</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="JUG-CUBO" data-cat="juguetes">
+        <div class="foto"><span class="etiqueta e-top">Top ventas</span><img src="img/jug-cubo.jpg" alt="Cubo de velocidad 3x3" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Juguetes</span>
+          <h3>Cubo de velocidad 3x3</h3>
+          <p class="detalle">Giro suave para speedcubing</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="JUG-COCHE" data-cat="juguetes">
+        <div class="foto"><span class="etiqueta e-nuevo">Novedad</span><img src="img/jug-coche.jpg" alt="Coche teledirigido todoterreno" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Juguetes</span>
+          <h3>Coche teledirigido todoterreno</h3>
+          <p class="detalle">Escala 1:16 · Luces LED</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="JUG-PEONZA" data-cat="juguetes">
+        <div class="foto"><img src="img/jug-peonza.jpg" alt="Peonza de batalla" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Juguetes</span>
+          <h3>Peonza de batalla</h3>
+          <p class="detalle">Con lanzador incluido</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="JUG-YOYO" data-cat="juguetes">
+        <div class="foto"><img src="img/jug-yoyo.jpg" alt="Yoyó luminoso" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Juguetes</span>
+          <h3>Yoyó luminoso</h3>
+          <p class="detalle">Luz verde al girar</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="JUG-BLOQUES" data-cat="juguetes">
+        <div class="foto"><img src="img/jug-bloques.jpg" alt="Bloques de construcción" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Juguetes</span>
+          <h3>Bloques de construcción</h3>
+          <p class="detalle">300 piezas compatibles</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="JUG-POPIT" data-cat="juguetes">
+        <div class="foto"><span class="etiqueta e-top">Top ventas</span><img src="img/jug-popit.jpg" alt="Pop-it antiestrés" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Juguetes</span>
+          <h3>Pop-it antiestrés</h3>
+          <p class="detalle">Arcoíris · Silicona</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="CAM-HERO-M" data-cat="camisetas">
+        <div class="foto"><img src="img/cam-hero.jpg" alt="Camiseta Superhéroe" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Camisetas</span>
+          <h3>Camiseta Superhéroe</h3>
+          <p class="detalle">100 % algodón · Infantil</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <select class="talla" data-talla aria-label="Talla"><option value="CAM-HERO-S">Talla S</option><option value="CAM-HERO-M" selected>Talla M</option><option value="CAM-HERO-L">Talla L</option></select>
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="CAM-RAYO-M" data-cat="camisetas">
+        <div class="foto"><span class="etiqueta e-nuevo">Novedad</span><img src="img/cam-rayo.jpg" alt="Camiseta Criatura Eléctrica" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Camisetas</span>
+          <h3>Camiseta Criatura Eléctrica</h3>
+          <p class="detalle">100 % algodón · Infantil</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <select class="talla" data-talla aria-label="Talla"><option value="CAM-RAYO-S">Talla S</option><option value="CAM-RAYO-M" selected>Talla M</option><option value="CAM-RAYO-L">Talla L</option></select>
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="CAM-GAME-M" data-cat="camisetas">
+        <div class="foto"><span class="etiqueta e-top">Top ventas</span><img src="img/cam-game.jpg" alt="Camiseta Game Over" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Camisetas</span>
+          <h3>Camiseta Game Over</h3>
+          <p class="detalle">100 % algodón · Negra</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <select class="talla" data-talla aria-label="Talla"><option value="CAM-GAME-S">Talla S</option><option value="CAM-GAME-M" selected>Talla M</option><option value="CAM-GAME-L">Talla L</option></select>
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="CAM-DRAGO-M" data-cat="camisetas">
+        <div class="foto"><img src="img/cam-drago.jpg" alt="Camiseta Dragón de Fuego" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Camisetas</span>
+          <h3>Camiseta Dragón de Fuego</h3>
+          <p class="detalle">100 % algodón · Infantil</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <select class="talla" data-talla aria-label="Talla"><option value="CAM-DRAGO-S">Talla S</option><option value="CAM-DRAGO-M" selected>Talla M</option><option value="CAM-DRAGO-L">Talla L</option></select>
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="NAV-JERSEY" data-cat="navidad">
+        <div class="foto"><span class="etiqueta e-navidad">Navidad</span><img src="img/nav-jersey.jpg" alt="Jersey navideño de reno" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Navidad</span>
+          <h3>Jersey navideño de reno</h3>
+          <p class="detalle">El jersey feo más bonito</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="NAV-GORRO" data-cat="navidad">
+        <div class="foto"><span class="etiqueta e-navidad">Navidad</span><img src="img/nav-gorro.jpg" alt="Gorro de Papá Noel" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Navidad</span>
+          <h3>Gorro de Papá Noel</h3>
+          <p class="detalle">Talla única · Borde de pelo</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="NAV-RENO" data-cat="navidad">
+        <div class="foto"><img src="img/nav-reno.jpg" alt="Diadema de reno" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Navidad</span>
+          <h3>Diadema de reno</h3>
+          <p class="detalle">Con cascabeles de verdad</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="NAV-CALCET" data-cat="navidad">
+        <div class="foto"><img src="img/nav-calcet.jpg" alt="Calcetines navideños" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Navidad</span>
+          <h3>Calcetines navideños</h3>
+          <p class="detalle">Talla 36-41</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="NAV-BOLA" data-cat="navidad">
+        <div class="foto"><span class="etiqueta e-nuevo">Novedad</span><img src="img/nav-bola.jpg" alt="Bola de nieve con dinosaurio" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Navidad</span>
+          <h3>Bola de nieve con dinosaurio</h3>
+          <p class="detalle">Base de madera · Agítala</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="NAV-ADVIENTO" data-cat="navidad">
+        <div class="foto"><span class="etiqueta e-navidad">Navidad</span><img src="img/nav-adviento.jpg" alt="Calendario de adviento" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Navidad</span>
+          <h3>Calendario de adviento</h3>
+          <p class="detalle">24 chocolatinas</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="CHO-LECHE" data-cat="chocolate">
+        <div class="foto"><img src="img/cho-leche.jpg" alt="Tableta de chocolate con leche" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Chocolate</span>
+          <h3>Tableta de chocolate con leche</h3>
+          <p class="detalle">100 g</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="CHO-BARRITA" data-cat="chocolate">
+        <div class="foto"><span class="etiqueta e-top">Top ventas</span><img src="img/cho-barrita.jpg" alt="Barrita de chocolate y caramelo" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Chocolate</span>
+          <h3>Barrita de chocolate y caramelo</h3>
+          <p class="detalle">50 g · Relleno cremoso</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="CHO-HUEVO" data-cat="chocolate">
+        <div class="foto"><img src="img/cho-huevo.jpg" alt="Huevo sorpresa" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Chocolate</span>
+          <h3>Huevo sorpresa</h3>
+          <p class="detalle">Chocolate con sorpresa dentro</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="CHO-MONEDAS" data-cat="chocolate">
+        <div class="foto"><span class="etiqueta e-navidad">Navidad</span><img src="img/cho-monedas.jpg" alt="Monedas de chocolate" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Chocolate</span>
+          <h3>Monedas de chocolate</h3>
+          <p class="detalle">Bolsa de 10 monedas</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="CHO-BOMBON" data-cat="chocolate">
+        <div class="foto"><img src="img/cho-bombon.jpg" alt="Caja de bombones" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Chocolate</span>
+          <h3>Caja de bombones</h3>
+          <p class="detalle">24 bombones surtidos</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="CHU-OSITOS" data-cat="chuches">
+        <div class="foto"><span class="etiqueta e-top">Top ventas</span><img src="img/chu-ositos.jpg" alt="Ositos de gominola" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Chuches</span>
+          <h3>Ositos de gominola</h3>
+          <p class="detalle">Bolsa de 150 g</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="CHU-ACIDAS" data-cat="chuches">
+        <div class="foto"><img src="img/chu-acidas.jpg" alt="Tiras ácidas arcoíris" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Chuches</span>
+          <h3>Tiras ácidas arcoíris</h3>
+          <p class="detalle">Pica-pica de colores</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="CHU-PIRU" data-cat="chuches">
+        <div class="foto"><img src="img/chu-piru.jpg" alt="Piruleta gigante" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Chuches</span>
+          <h3>Piruleta gigante</h3>
+          <p class="detalle">Espiral de colores</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="CHU-NUBES" data-cat="chuches">
+        <div class="foto"><img src="img/chu-nubes.jpg" alt="Nubes trenzadas" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Chuches</span>
+          <h3>Nubes trenzadas</h3>
+          <p class="detalle">Bolsa de 100 g</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="CHU-REGALIZ" data-cat="chuches">
+        <div class="foto"><img src="img/chu-regaliz.jpg" alt="Regaliz rojo" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Chuches</span>
+          <h3>Regaliz rojo</h3>
+          <p class="detalle">Bolsa de 200 g</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="CHU-CHICLE" data-cat="chuches">
+        <div class="foto"><img src="img/chu-chicle.jpg" alt="Chicles de fresa" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Chuches</span>
+          <h3>Chicles de fresa</h3>
+          <p class="detalle">Bolsa de 20 bolas</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      <article class="producto" data-producto="CHU-MIX" data-cat="chuches">
+        <div class="foto"><span class="etiqueta e-nuevo">Novedad</span><img src="img/chu-mix.jpg" alt="Bolsa mix de chuches" loading="lazy" width="600" height="600"></div>
+        <div class="info">
+          <span class="cat">Chuches</span>
+          <h3>Bolsa mix de chuches</h3>
+          <p class="detalle">Fresas, dientes, moras y más</p>
+          <div class="precio-fila"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+          <span class="sin-dev" data-devolucion></span>
+          <div class="acciones">
+          <button class="boton-anadir" data-anadir>Añadir</button></div>
+        </div>
+      </article>
+      </div>
+      <p class="sin-resultados" id="sin-resultados">No encontramos nada con esa búsqueda. ¡Prueba con «peluche» o «chocolate»!</p>
+    </section>
+
+    <section class="banda-regalo">
+      <div>
+        <h2>¿Es un regalo? Nosotros lo envolvemos</h2>
+        <p>Marca «Envolver para regalo» en el carrito, dinos para quién es y dónde se lo dejamos, y escribe un mensaje para su tarjetita. Si quieres, sin decir quién lo envía.</p>
+        <a class="boton" href="#catalogo" data-ir="todo">Buscar un regalo</a>
+      </div>
+      <div class="banda-foto" role="img" aria-label="Bola de nieve con dinosaurio"></div>
+    </section>
+
+    <section class="ventajas">
+      <div class="ventaja"><i>🚚</i><div><b>Entrega en el aula</b><span>Te lo llevamos al aula o departamento por 0,05 Cs.</span></div></div>
+      <div class="ventaja"><i>🔒</i><div><b>Pago seguro</b><span>Pagas en la web del Banco Celsito con tu tarjeta y tu PIN.</span></div></div>
+      <div class="ventaja"><i>↩️</i><div><b>Devolución en 14 días</b><span>Salvo alimentación. Desde «Mis pedidos».</span></div></div>
+      <div class="ventaja"><i>🎁</i><div><b>Envoltorio de regalo</b><span>Con tarjetita y tu mensaje.</span></div></div>
+    </section>
   </main>
 
   <footer>
-    <div class="envoltorio">
+    <div class="ancho">
       <div>
-        <a class="marca" href="#">la tiendita<span></span></a>
-        <p style="margin:10px 0 0">Tienda de prueba · Proyecto Tiendas Celsito · Comercio Electrónico</p>
+        <span class="logo-texto"><small>EL KIOSKO DE</small><strong>Nico <span>Games</span></strong></span>
+        <p style="margin-top:12px">Juguetes, peluches, camisetas y golosinas. Abierto todo el curso.</p>
       </div>
-      <div><a href="https://tiendascelsito.es/mispedidos/" target="_blank" rel="noopener">Mis pedidos y devoluciones</a></div>
+      <div><h4>Comprar</h4><ul><li><a href="#catalogo" data-ir="peluches">Peluches</a></li><li><a href="#catalogo" data-ir="juguetes">Juguetes</a></li><li><a href="#catalogo" data-ir="chuches">Chuches</a></li><li><a href="#catalogo" data-ir="navidad">Navidad</a></li></ul></div>
+      <div><h4>Ayuda</h4><ul><li><a href="https://tiendascelsito.es/mispedidos/" target="_blank" rel="noopener">Mis pedidos</a></li><li><a href="https://tiendascelsito.es/mispedidos/" target="_blank" rel="noopener">Devoluciones</a></li><li>Envío al aula: 0,05 Cs</li></ul></div>
+      <div><h4>Pago</h4><p>Tarjeta del Banco Celsito.<br>Precios en celsitos (Cs), IVA incluido.</p></div>
     </div>
+    <div class="pie-final">© 2026 El Kiosko de Nico Games</div>
   </footer>
 
-  <!-- La única línea que conecta esta web con el Banco Celsito y el almacén -->
+  <script>
+    // Filtro por categorías y buscador (solo muestra u oculta productos)
+    (function () {
+      var productos = Array.prototype.slice.call(document.querySelectorAll('.producto'));
+      var pestanas = Array.prototype.slice.call(document.querySelectorAll('.pestana'));
+      var buscar = document.getElementById('buscar');
+      var filtro = 'todo';
+      function quitarAcentos(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+      function aplicar() {
+        var q = quitarAcentos(buscar.value.trim()), visibles = 0;
+        productos.forEach(function (p) {
+          var texto = quitarAcentos(p.textContent);
+          var ok = (filtro === 'todo' || p.dataset.cat === filtro) && (!q || texto.indexOf(q) !== -1);
+          p.hidden = !ok; if (ok) visibles++;
+        });
+        pestanas.forEach(function (b) { b.classList.toggle('activa', b.dataset.filtro === filtro); });
+        document.getElementById('contador').textContent = visibles + (visibles === 1 ? ' producto' : ' productos');
+        document.getElementById('sin-resultados').style.display = visibles ? 'none' : 'block';
+      }
+      pestanas.forEach(function (b) { b.addEventListener('click', function () { filtro = b.dataset.filtro; aplicar(); }); });
+      document.querySelectorAll('[data-ir]').forEach(function (a) {
+        a.addEventListener('click', function () { filtro = a.dataset.ir; buscar.value = ''; aplicar(); });
+      });
+      buscar.addEventListener('input', function () {
+        if (buscar.value.length === 1) { filtro = 'todo'; document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' }); }
+        aplicar();
+      });
+      aplicar();
+    })();
+  </script>
+
+  <!-- Conexión con el Banco Celsito y el almacén (carrito, precios y existencias) -->
   <script src="https://tiendascelsito.es/tienda.js" data-tienda="prueba" defer></script>
 </body>
 </html>
