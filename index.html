@@ -3,115 +3,256 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>La Tiendita de Ejemplo · Tiendas Celsito</title>
-  <meta name="robots" content="noindex">
-  <!-- Esta página imita la web que haría un alumno: su propio diseño + la línea de tienda.js -->
+  <title>la tiendita · regalos y detalles para el profe</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #FFF9F0; color: #3A2E22; }
-    header { background: #7A4E2D; color: #FFF9F0; padding: 28px 20px; text-align: center; }
-    header h1 { margin: 0; font-size: 2.2rem; letter-spacing: 1px; }
-    header p { margin: 6px 0 0; opacity: .85; }
-    .aviso-ejemplo { background: #FFE7C2; text-align: center; padding: 10px; font-family: Arial, sans-serif; font-size: .9rem; }
-    main { max-width: 1000px; margin: 30px auto; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
-    .producto { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 4px 14px rgba(122, 78, 45, .12); text-align: center; display: flex; flex-direction: column; }
-    .foto { font-size: 72px; background: #F6EBDD; border-radius: 10px; padding: 18px 0; }
-    .producto h2 { font-size: 1.3rem; margin: 14px 0 4px; }
-    .descripcion { color: #8A7A6A; font-size: .95rem; margin: 0 0 8px; flex: 1; }
-    .precio { font-size: 1.5rem; color: #7A4E2D; font-weight: bold; }
-    .stock { display: block; margin: 6px 0 4px; color: #8A7A6A; font-size: .95rem; }
-    .devolucion { display: block; color: #B23A2A; font-size: .85rem; min-height: 1em; }
-    .talla { margin: 8px auto 0; font: inherit; padding: 6px 12px; border: 1px solid #D9C4AE; border-radius: 20px; background: #FFF9F0; color: #3A2E22; }
-    .producto button { margin-top: 10px; background: #7A4E2D; color: #fff; border: 0; border-radius: 30px; padding: 10px 22px; font-size: 1rem; cursor: pointer; }
-    .celsito-agotado .foto { filter: grayscale(1); }
-    .regalo-info { max-width: 1000px; margin: 0 auto 30px; padding: 16px; text-align: center; color: #7A4E2D; }
-    footer { text-align: center; color: #8A7A6A; padding: 30px 16px; font-size: .9rem; }
+    :root { --negro: #111111; --gris: #6b6b6b; --crema: #f3f1ec; --amarillo: #ffd23f; --rosa: #ff7aa2; --linea: #e6e3dc; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Inter", system-ui, sans-serif; color: var(--negro); background: #fff; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .envoltorio { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+    /* Barra superior */
+    .aviso { background: var(--negro); color: #fff; font-size: 13px; text-align: center; padding: 9px 12px; letter-spacing: .2px; }
+    .aviso b { color: var(--amarillo); font-weight: 600; }
+
+    /* Cabecera */
+    header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--linea); }
+    .cabecera { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 76px; }
+    .cabecera nav { display: flex; gap: 22px; font-size: 14px; }
+    .cabecera nav a { text-decoration: none; }
+    .cabecera nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .marca { font-family: "Anton", sans-serif; font-size: 30px; letter-spacing: .5px; text-decoration: none; display: flex; align-items: center; gap: 8px; text-transform: lowercase; }
+    .marca span { width: 14px; height: 14px; border-radius: 50%; background: var(--amarillo); display: inline-block; box-shadow: 0 0 0 3px var(--negro); }
+    .derecha { justify-self: end; }
+    .pildora { display: inline-block; background: var(--negro); color: #fff; text-decoration: none; border-radius: 999px; padding: 12px 22px; font-size: 14px; font-weight: 500; border: 0; cursor: pointer; font-family: inherit; }
+    .pildora.blanca { background: #fff; color: var(--negro); }
+    .pildora:hover { opacity: .88; }
+
+    /* Portada */
+    .portada { position: relative; margin: 28px auto 0; border-radius: 32px; overflow: hidden; min-height: 520px; background: #e9e2d6 url("img/portada.jpg") right center / cover no-repeat; }
+    .portada::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,17,17,.55) 0%, rgba(17,17,17,.15) 55%, rgba(17,17,17,0) 100%); }
+    .portada-texto { position: relative; padding: 70px 56px; color: #fff; max-width: 620px; }
+    .portada h1 { font-family: "Anton", sans-serif; font-weight: 400; font-size: 84px; line-height: .95; margin: 0 0 18px; text-transform: uppercase; }
+    .portada p { font-size: 19px; line-height: 1.5; margin: 0 0 28px; max-width: 460px; }
+    .pegatina { position: absolute; display: grid; place-items: center; text-align: center; font-family: "Anton", sans-serif; text-transform: uppercase; color: var(--negro); background: var(--amarillo); border-radius: 50%; }
+    .portada .pegatina { right: 48px; bottom: 44px; width: 132px; height: 132px; font-size: 22px; line-height: 1; transform: rotate(-12deg); box-shadow: 0 6px 0 rgba(0,0,0,.18); }
+
+    /* Frase grande */
+    .frase { padding: 90px 0 30px; }
+    .frase p { font-size: 50px; line-height: 1.15; font-weight: 500; letter-spacing: -1px; margin: 0; max-width: 1000px; }
+    .frase b { font-weight: 800; }
+    .subrayado { background: linear-gradient(transparent 62%, var(--amarillo) 62%); }
+
+    /* Categorías */
+    .categorias { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 34px; padding: 30px 0 70px; }
+    .categorias a { font-family: "Anton", sans-serif; font-size: 46px; text-transform: uppercase; text-decoration: none; line-height: 1.15; }
+    .categorias a:hover { color: transparent; -webkit-text-stroke: 1.5px var(--negro); }
+
+    /* Productos */
+    .seccion-titulo { display: flex; justify-content: space-between; align-items: end; margin-bottom: 26px; }
+    .seccion-titulo h2 { font-family: "Anton", sans-serif; font-weight: 400; font-size: 44px; text-transform: uppercase; margin: 0; }
+    .seccion-titulo span { color: var(--gris); font-size: 15px; }
+    .rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 26px; }
+    .producto { display: flex; flex-direction: column; }
+    .foto { position: relative; background: var(--crema); border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1; }
+    .foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .producto:hover .foto img { transform: scale(1.04); }
+    .etiqueta { position: absolute; top: 16px; left: 16px; background: #fff; border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 600; letter-spacing: .3px; text-transform: uppercase; }
+    .etiqueta.amarilla { background: var(--amarillo); }
+    .etiqueta.rosa { background: var(--rosa); color: #fff; }
+    .producto h3 { font-size: 18px; font-weight: 600; margin: 16px 0 4px; }
+    .producto .desc { color: var(--gris); font-size: 14px; line-height: 1.45; margin: 0 0 12px; min-height: 40px; }
+    .fila-precio { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .precio { font-size: 22px; font-weight: 700; }
+    .stock { font-size: 13px; color: var(--gris); }
+    .sin-dev { font-size: 12px; color: #b0412e; min-height: 16px; display: block; margin: -6px 0 8px; }
+    .acciones { display: flex; gap: 10px; align-items: center; margin-top: auto; }
+    .talla { appearance: none; font: inherit; font-size: 14px; border: 1.5px solid var(--negro); border-radius: 999px; padding: 11px 34px 11px 16px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; cursor: pointer; }
+    .producto button[data-anadir] { flex: 1; background: var(--negro); color: #fff; border: 0; border-radius: 999px; padding: 13px 18px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .2s; }
+    .producto button[data-anadir]:hover:not(:disabled) { background: #333; }
+    .celsito-agotado .foto img { filter: grayscale(1); opacity: .6; }
+
+    /* Franja de regalo */
+    .franja { margin: 90px 0 0; background: repeating-linear-gradient(-45deg, var(--amarillo) 0 26px, #fff3c4 26px 52px); }
+    .franja .envoltorio { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: center; padding-top: 70px; padding-bottom: 70px; }
+    .franja h2 { font-family: "Anton", sans-serif; font-weight: 400; font-size: 64px; line-height: .98; text-transform: uppercase; margin: 0 0 16px; }
+    .franja p { font-size: 18px; line-height: 1.55; margin: 0; max-width: 520px; }
+    .tarjetita { background: #fff; border-radius: 22px; padding: 28px 30px; box-shadow: 10px 10px 0 var(--negro); transform: rotate(2deg); font-size: 17px; line-height: 1.5; }
+    .tarjetita small { display: block; color: var(--gris); text-transform: uppercase; letter-spacing: 1px; font-size: 12px; margin-bottom: 8px; }
+    .tarjetita em { font-family: Georgia, serif; font-size: 26px; display: block; margin: 6px 0 12px; }
+    .estrella { position: absolute; width: 70px; height: 70px; }
+
+    /* Cómo funciona */
+    .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding: 90px 0; }
+    .paso { border-top: 2px solid var(--negro); padding-top: 18px; }
+    .paso b { font-family: "Anton", sans-serif; font-weight: 400; font-size: 40px; display: block; }
+    .paso p { color: var(--gris); line-height: 1.5; margin: 6px 0 0; }
+
+    footer { background: var(--negro); color: #cfcfcf; padding: 50px 0 34px; font-size: 14px; }
+    footer .envoltorio { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; align-items: end; }
+    footer .marca { color: #fff; font-size: 36px; }
+    footer .marca span { box-shadow: 0 0 0 3px #fff; }
+    footer a { color: #fff; }
+
+    @media (max-width: 900px) {
+      .cabecera nav { display: none; } .cabecera { grid-template-columns: auto 1fr; } .marca { justify-self: start; }
+      .portada h1 { font-size: 54px; } .portada-texto { padding: 44px 28px; } .portada .pegatina { width: 96px; height: 96px; font-size: 16px; right: 20px; bottom: 20px; }
+      .frase p { font-size: 32px; } .categorias a { font-size: 32px; }
+      .rejilla { grid-template-columns: repeat(2, 1fr); } .franja .envoltorio, .pasos { grid-template-columns: 1fr; }
+      .franja h2 { font-size: 44px; }
+    }
+    @media (max-width: 560px) { .rejilla { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
+
+  <div class="aviso">Entrega en tu aula o departamento por <b>0,05 Cs</b> · ¿Es un regalo? Lo envolvemos 🎁 · <b>Tienda de prueba</b> del proyecto Tiendas Celsito</div>
+
   <header>
-    <h1>La Tiendita de Ejemplo</h1>
-    <p>Regalos y detalles para el profe · Así quedará la web de cada equipo con <strong>tienda.js</strong></p>
+    <div class="envoltorio cabecera">
+      <nav>
+        <a href="#productos">Novedades</a>
+        <a href="#productos">Ropa</a>
+        <a href="#productos">Hogar</a>
+        <a href="#regalo">Regalos</a>
+      </nav>
+      <a class="marca" href="#">la tiendita<span></span></a>
+      <div class="derecha"><a class="pildora" href="https://tiendascelsito.es/mispedidos/" target="_blank" rel="noopener">Mis pedidos</a></div>
+    </div>
   </header>
-  <div class="aviso-ejemplo">Tienda de PRUEBA para comprobar que todo funciona · Se paga con tarjetas del Banco Celsito</div>
 
   <main>
-    <!-- Producto con tallas: cada talla es un producto en el almacén (CAM-S, CAM-M, CAM-L) -->
-    <div class="producto" data-producto="CAM-S">
-      <div class="foto">👕</div>
-      <h2 data-nombre>Camiseta Celso</h2>
-      <p class="descripcion">Camiseta de algodón con el logo del instituto.</p>
-      <span class="precio" data-precio>…</span>
-      <select class="talla" data-talla aria-label="Talla">
-        <option value="CAM-S">Talla S</option>
-        <option value="CAM-M">Talla M</option>
-        <option value="CAM-L">Talla L</option>
-      </select>
-      <span class="stock" data-stock></span>
-      <span class="devolucion" data-devolucion></span>
-      <button data-anadir>Añadir al carrito</button>
+    <div class="envoltorio">
+      <section class="portada">
+        <div class="portada-texto">
+          <h1>Detalles para el profe</h1>
+          <p>Ropa, tazas, libros y dulces hechos con cariño por los alumnos de Comercio. Elige, paga con tu tarjeta Celsito y te lo llevamos al aula.</p>
+          <a class="pildora blanca" href="#productos">Ver productos</a>
+        </div>
+        <div class="pegatina">nuevo<br>curso</div>
+      </section>
+
+      <section class="frase">
+        <p>Cosas bonitas para la gente que <b>se lo merece</b> mucho. Y un poco de <span class="subrayado">comercio electrónico</span> de verdad.</p>
+      </section>
+
+      <nav class="categorias" aria-label="Categorías">
+        <a href="#productos">Ropa</a><a href="#productos">Hogar</a><a href="#productos">Libros</a><a href="#productos">Dulces</a><a href="#productos">Detalles</a>
+      </nav>
+
+      <section id="productos">
+        <div class="seccion-titulo"><h2>Lo más nuevo</h2><span>Precios y stock en tiempo real</span></div>
+        <div class="rejilla">
+
+          <article class="producto" data-producto="CAM-S">
+            <div class="foto"><img src="img/camiseta.jpg" alt="Camiseta blanca de algodón doblada"><span class="etiqueta amarilla">Nuevo</span></div>
+            <h3 data-nombre>Camiseta Celso</h3>
+            <p class="desc">Algodón suave, corte recto. La de siempre, pero nuestra.</p>
+            <div class="fila-precio"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+            <span class="sin-dev" data-devolucion></span>
+            <div class="acciones">
+              <select class="talla" data-talla aria-label="Talla">
+                <option value="CAM-S">Talla S</option><option value="CAM-M">Talla M</option><option value="CAM-L">Talla L</option>
+              </select>
+              <button data-anadir>Añadir</button>
+            </div>
+          </article>
+
+          <article class="producto" data-producto="SUD-M">
+            <div class="foto"><img src="img/sudadera.jpg" alt="Sudadera azul marino doblada"><span class="etiqueta">Abriga</span></div>
+            <h3 data-nombre>Sudadera azul marino</h3>
+            <p class="desc">Para las mañanas frías de diciembre en el patio.</p>
+            <div class="fila-precio"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+            <span class="sin-dev" data-devolucion></span>
+            <div class="acciones">
+              <select class="talla" data-talla aria-label="Talla">
+                <option value="SUD-M">Talla M</option><option value="SUD-L">Talla L</option><option value="SUD-XL">Talla XL</option>
+              </select>
+              <button data-anadir>Añadir</button>
+            </div>
+          </article>
+
+          <article class="producto" data-producto="TAZA">
+            <div class="foto"><img src="img/taza.jpg" alt="Taza blanca con interior amarillo"><span class="etiqueta amarilla">Favorito</span></div>
+            <h3 data-nombre>Taza mostaza</h3>
+            <p class="desc">Por fuera blanca, por dentro alegre. Como los lunes buenos.</p>
+            <div class="fila-precio"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+            <span class="sin-dev" data-devolucion></span>
+            <div class="acciones"><button data-anadir>Añadir</button></div>
+          </article>
+
+          <article class="producto" data-producto="LIBRO">
+            <div class="foto"><img src="img/libro.jpg" alt="Libro de cocina verde con romero"><span class="etiqueta">IVA 4 %</span></div>
+            <h3 data-nombre>Libro de recetas riojanas</h3>
+            <p class="desc">Patatas a la riojana, pimientos y algo de postre.</p>
+            <div class="fila-precio"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+            <span class="sin-dev" data-devolucion></span>
+            <div class="acciones"><button data-anadir>Añadir</button></div>
+          </article>
+
+          <article class="producto" data-producto="GALL">
+            <div class="foto"><img src="img/galletas.jpg" alt="Bolsita de galletas caseras con lazo"><span class="etiqueta rosa">Hecho en casa</span></div>
+            <h3 data-nombre>Galletas de mantequilla</h3>
+            <p class="desc">Recién horneadas. Se comen antes de llegar al aula.</p>
+            <div class="fila-precio"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+            <span class="sin-dev" data-devolucion></span>
+            <div class="acciones"><button data-anadir>Añadir</button></div>
+          </article>
+
+          <article class="producto" data-producto="LLAV">
+            <div class="foto"><img src="img/llavero.jpg" alt="Llavero de madera con inicial grabada"><span class="etiqueta rosa">Personalizado</span></div>
+            <h3 data-nombre>Llavero con inicial</h3>
+            <p class="desc">Madera de arce grabada con la letra que tú quieras.</p>
+            <div class="fila-precio"><span class="precio" data-precio>…</span><span class="stock" data-stock></span></div>
+            <span class="sin-dev" data-devolucion></span>
+            <div class="acciones"><button data-anadir>Añadir</button></div>
+          </article>
+
+        </div>
+      </section>
     </div>
 
-    <div class="producto" data-producto="SUD-M">
-      <div class="foto">🧥</div>
-      <h2 data-nombre>Sudadera</h2>
-      <p class="descripcion">Calentita para las mañanas de invierno en Arnedo.</p>
-      <span class="precio" data-precio>…</span>
-      <select class="talla" data-talla aria-label="Talla">
-        <option value="SUD-M">Talla M</option>
-        <option value="SUD-L">Talla L</option>
-        <option value="SUD-XL">Talla XL</option>
-      </select>
-      <span class="stock" data-stock></span>
-      <span class="devolucion" data-devolucion></span>
-      <button data-anadir>Añadir al carrito</button>
-    </div>
+    <section class="franja" id="regalo">
+      <div class="envoltorio">
+        <div>
+          <h2>¿Es para un compañero?</h2>
+          <p>Marca <b>«Envolver para regalo»</b> en el carrito, dinos para quién es y dónde está, y le dejamos tu mensaje en una tarjetita. Si quieres, sin decir quién lo envía.</p>
+        </div>
+        <div class="tarjetita">
+          <small>Para: el profe de Música</small>
+          <em>«¡Gracias por todo!»</em>
+          Entregar en: aula de música
+        </div>
+        <svg class="estrella" style="right:24px;top:-34px" viewBox="0 0 100 100"><path d="M50 4 61 38 96 38 68 59 79 94 50 72 21 94 32 59 4 38 39 38Z" fill="#111"/></svg>
+      </div>
+    </section>
 
-    <div class="producto" data-producto="TAZA">
-      <div class="foto">☕</div>
-      <h2 data-nombre>Taza Tiendas Celsito</h2>
-      <p class="descripcion">Para el café de la sala de profesores.</p>
-      <span class="precio" data-precio>…</span>
-      <span class="stock" data-stock></span>
-      <span class="devolucion" data-devolucion></span>
-      <button data-anadir>Añadir al carrito</button>
-    </div>
-
-    <div class="producto" data-producto="LIBRO">
-      <div class="foto">📕</div>
-      <h2 data-nombre>Libro de recetas</h2>
-      <p class="descripcion">Recetas riojanas de toda la vida (IVA superreducido).</p>
-      <span class="precio" data-precio>…</span>
-      <span class="stock" data-stock></span>
-      <span class="devolucion" data-devolucion></span>
-      <button data-anadir>Añadir al carrito</button>
-    </div>
-
-    <div class="producto" data-producto="GALL">
-      <div class="foto">🍪</div>
-      <h2 data-nombre>Galletas caseras</h2>
-      <p class="descripcion">Bolsa de galletas hechas en casa. Producto perecedero.</p>
-      <span class="precio" data-precio>…</span>
-      <span class="stock" data-stock></span>
-      <span class="devolucion" data-devolucion></span>
-      <button data-anadir>Añadir al carrito</button>
-    </div>
-
-    <div class="producto" data-producto="LLAV">
-      <div class="foto">🔑</div>
-      <h2 data-nombre>Llavero personalizado</h2>
-      <p class="descripcion">Con tu inicial. Al ser personalizado, no admite devolución.</p>
-      <span class="precio" data-precio>…</span>
-      <span class="stock" data-stock></span>
-      <span class="devolucion" data-devolucion></span>
-      <button data-anadir>Añadir al carrito</button>
+    <div class="envoltorio">
+      <section class="pasos">
+        <div class="paso"><b>1</b>Elige lo que te guste<p>El precio y las unidades que quedan se actualizan solos.</p></div>
+        <div class="paso"><b>2</b>Paga con tu tarjeta Celsito<p>Con tu número de tarjeta y PIN, en la web segura del Banco Celsito.</p></div>
+        <div class="paso"><b>3</b>Te lo llevamos<p>Al aula o departamento que nos digas. Apunta tu número de pedido.</p></div>
+      </section>
     </div>
   </main>
 
-  <p class="regalo-info">🎁 ¿Es para un compañero? En el carrito puedes marcar <strong>«Envolver para regalo»</strong> y dejarle un mensaje.</p>
+  <footer>
+    <div class="envoltorio">
+      <div>
+        <a class="marca" href="#">la tiendita<span></span></a>
+        <p style="margin:10px 0 0">Tienda de prueba · Proyecto Tiendas Celsito · Comercio Electrónico</p>
+      </div>
+      <div><a href="https://tiendascelsito.es/mispedidos/" target="_blank" rel="noopener">Mis pedidos y devoluciones</a></div>
+    </div>
+  </footer>
 
-  <footer>Tienda de ejemplo · Proyecto Tiendas Celsito · COEL</footer>
-
-  <!-- LA LÍNEA MÁGICA: conecta esta web con el Banco Celsito -->
+  <!-- La única línea que conecta esta web con el Banco Celsito y el almacén -->
   <script src="https://tiendascelsito.es/tienda.js" data-tienda="prueba" defer></script>
 </body>
 </html>
